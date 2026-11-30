@@ -149,7 +149,7 @@
             @else
                 <div class="dashboard-empty"><span>♙</span><strong>Belum ada siswa aktif</strong><p>Data siswa yang sedang menjalani PKL akan tampil di sini.</p></div>
             @endif
-            <div class="student-table-footer"><span>Menampilkan maksimal 5 siswa aktif</span><a href="{{ route('admin.siswa.index') }}">Kelola data siswa →</a></div>
+            {{-- <div class="student-table-footer"><span>Menampilkan maksimal 5 siswa aktif</span><a href="{{ route('admin.siswa.index') }}">Kelola data siswa →</a></div> --}}
         </div>
 
         <aside class="dashboard-panel activity-panel">
@@ -165,7 +165,7 @@
         </aside>
     </section>
 
-    <section class="dashboard-panel quick-panel">
+    {{-- <section class="dashboard-panel quick-panel">
         <div class="panel-heading"><div><span class="section-kicker">PINTASAN MENU</span><h2>Akses cepat</h2></div></div>
         <div class="quick-grid">
             <a href="{{ route('admin.siswa.index') }}" class="quick-item"><span class="quick-icon quick-blue">♙</span><span><strong>Kelola siswa</strong><small>Data peserta PKL</small></span><b>↗</b></a>
@@ -173,7 +173,7 @@
             <a href="{{ route('admin.absensi.index') }}" class="quick-item"><span class="quick-icon quick-purple">▣</span><span><strong>Data absensi</strong><small>Monitoring kehadiran</small></span><b>↗</b></a>
             <a href="{{ route('admin.jurnal.index') }}" class="quick-item"><span class="quick-icon quick-orange">▤</span><span><strong>Jurnal harian</strong><small>Monitoring kegiatan</small></span><b>↗</b></a>
         </div>
-    </section>
+    </section> --}}
 </div>
 @endsection
 

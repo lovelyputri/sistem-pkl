@@ -243,9 +243,7 @@
                             </div>
                         </div>
                     </div>
-                </section>
-
-                <div class="settings-actions">
+                    <div class="settings-actions">
                     <button type="reset" class="settings-reset" id="resetSettings">
                         <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg>
                         Reset Form
@@ -256,6 +254,7 @@
                         <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                     </button>
                 </div>
+                </section>
             </div>
         </div>
     </form>
