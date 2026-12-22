@@ -485,6 +485,8 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             guruSelect.disabled = false;
+            // Refresh custom blue dropdown after options are loaded asynchronously.
+            guruSelect.dispatchEvent(new Event('change', { bubbles: true }));
         } catch (error) {
             guruSelect.innerHTML = '';
             guruSelect.add(new Option('Gagal memuat guru. Coba pilih sekolah lagi.', ''));
