@@ -4,6 +4,7 @@
 @section('page-heading', 'Absensi Siswa')
 
 @section('content')
+<div class="admin-monitoring-page">
 <h1>Absensi Siswa</h1>
 <p class="admin-intro">Pantau kehadiran siswa dan riwayat pengajuan izin dalam satu halaman. Admin hanya memantau; keputusan pengajuan tetap dilakukan Guru Pembimbing.</p>
 
@@ -71,5 +72,6 @@
         </tbody>
     </table>
     <div style="margin-top:16px">{{ $pengajuans->links() }}</div>
+</div>
 </div>
 @endsection
