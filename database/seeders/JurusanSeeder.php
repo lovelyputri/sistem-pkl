@@ -9,22 +9,14 @@ class JurusanSeeder extends Seeder
 {
     public function run(): void
     {
-        Jurusan::insert([
-            [
-                'nama_jurusan' => 'Rekayasa Perangkat Lunak',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'nama_jurusan' => 'Teknik Komputer dan Jaringan',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'nama_jurusan' => 'Desain Komunikasi Visual',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-        ]);
+        foreach ([
+            'Rekayasa Perangkat Lunak',
+            'Teknik Komputer dan Jaringan',
+            'Desain Komunikasi Visual',
+        ] as $namaJurusan) {
+            Jurusan::firstOrCreate([
+                'nama_jurusan' => $namaJurusan,
+            ]);
+        }
     }
 }
