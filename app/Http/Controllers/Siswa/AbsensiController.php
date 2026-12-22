@@ -36,13 +36,13 @@ class AbsensiController extends Controller
             return back()->with('error', 'Kamu sudah mengisi absensi hari ini.');
         }
 
-        $waktuAbsen = now();
+        $waktuAbsen = now(config('app.timezone'));
         $status = $waktuAbsen->format('H:i:s') > self::BATAS_ABSEN ? 'Terlambat' : 'Hadir';
 
         DB::transaction(function () use ($siswa, $data, $status) {
             Absensi::create([
                 'siswa_id' => $siswa->id,
-                'tanggal' => today(),
+                'tanggal' => $waktuAbsen->toDateString(),
                 'status' => $status,
                 'keterangan' => $data['keterangan'] ?? null,
                 'latitude' => $data['latitude'],
