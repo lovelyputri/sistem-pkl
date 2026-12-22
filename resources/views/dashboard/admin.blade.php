@@ -247,6 +247,9 @@
 .journal-bottom>span{font-size:9px;color:#6e7e98}.journal-bottom>strong{font-size:9px;color:#315fc6}
 .progress-track{grid-column:1/-1;height:6px;background:#edf1f8;border-radius:9px;overflow:hidden}.progress-track i{display:block;height:100%;background:#315fc6;border-radius:9px}
 .dashboard-bottom-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:13px;margin-top:13px}
+/* Dashboard Admin: sembunyikan panel Data Peserta Aktif dan beri ruang penuh untuk Aktivitas Terbaru. */
+.dashboard-bottom-grid{grid-template-columns:minmax(0,1fr)}
+.dashboard-bottom-grid .students-panel{display:none}
 .students-panel{padding-bottom:12px}
 .table-wrap{overflow-x:auto;margin-top:13px}
 .student-table{width:100%;border-collapse:collapse;white-space:nowrap}
