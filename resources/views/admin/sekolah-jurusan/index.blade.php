@@ -63,6 +63,11 @@
 @media(max-width:560px){.admin-content:has(.sj-page){padding:13px 11px 20px!important}}
 
 </style>
+<style>
+/* Refresh Sekolah & Jurusan page using the same clean blue admin system */
+.admin-content:has(.sj-page){width:100%;max-width:none;margin:0;padding:22px 24px 30px}.sj-page{width:100%;max-width:1200px;margin:0 auto}.sj-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.sj-card{border-radius:15px;box-shadow:0 5px 18px #162b5208}.sj-card-head{background:#f8faff}.sj-card-head h2{font-size:15px}.sj-card-body{padding:20px}.sj-form-box{background:#f6f9ff;border-color:#dce7fa}.sj-input{min-height:42px;border-radius:9px;background:#fff;font-size:12px}.sj-field label{font-size:11px;color:#526078}.sj-input:focus{border-color:#6386d2;box-shadow:0 0 0 3px #315fc41a}.sj-btn{min-height:38px;border-radius:9px;font-size:11px}.sj-primary{background:linear-gradient(135deg,#17357f,#315fc4)}.sj-item{border-radius:12px}.sj-item-copy strong{font-size:12px}.sj-item-copy p{font-size:10px}.sj-total{background:#edf3ff;color:#244a9b}.sj-search .sj-input{min-width:0}.sj-search button{background:#edf3ff;color:#244a9b;border-color:#d7e4fa}
+@media(max-width:900px){.sj-columns{grid-template-columns:1fr}.admin-content:has(.sj-page){padding:16px!important}.sj-card-body{padding:15px}}
+</style>
 @endpush
 
 @section('content')
