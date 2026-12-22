@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             JurusanSeeder::class,
             KelasSeeder::class,
             SiswaSeeder::class,
+            DemoSiswaSeeder::class,
         ]);
         // User::factory(10)->create();
 
