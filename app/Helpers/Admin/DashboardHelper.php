@@ -65,7 +65,6 @@ class DashboardHelper
 
         $aktivitasAbsensi = DB::table('absensis')
             ->join('siswas', 'absensis.siswa_id', '=', 'siswas.id')
-            ->whereDate('absensis.tanggal', $hariIni)
             ->select(
                 'siswas.nama_lengkap',
                 'absensis.status',
@@ -84,7 +83,6 @@ class DashboardHelper
 
         $aktivitasJurnal = DB::table('jurnals')
             ->join('siswas', 'jurnals.siswa_id', '=', 'siswas.id')
-            ->whereDate('jurnals.tanggal', $hariIni)
             ->select(
                 'siswas.nama_lengkap',
                 'jurnals.judul',
