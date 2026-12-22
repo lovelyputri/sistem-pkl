@@ -56,24 +56,20 @@
 
     <section class="dashboard-stats">
         <article class="stat-card stat-blue">
-            <div class="stat-icon">♙</div>
+            <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.8a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5V20"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14a4.5 4.5 0 0 1 3.5 4.4V20"/></svg></div>
             <div class="stat-content"><span>Total siswa aktif</span><strong>{{ number_format($totalSiswa, 0, ',', '.') }}</strong><small>Masih dalam periode PKL</small></div>
-            <span class="stat-watermark">01</span>
         </article>
         <article class="stat-card stat-green">
-            <div class="stat-icon">♧</div>
+            <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20v-1.8a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5V20"/><path d="m16 8 2 2 4-4"/></svg></div>
             <div class="stat-content"><span>Guru pembimbing</span><strong>{{ number_format($totalGuru, 0, ',', '.') }}</strong><small>Terdaftar dalam sistem</small></div>
-            <span class="stat-watermark">02</span>
         </article>
         <article class="stat-card stat-purple">
-            <div class="stat-icon">▣</div>
+            <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18m-12 5 2 2 4-4"/></svg></div>
             <div class="stat-content"><span>Presensi hari ini</span><strong>{{ number_format($absensiHariIni, 0, ',', '.') }}</strong><small>Catatan presensi masuk</small></div>
-            <span class="stat-watermark">03</span>
         </article>
         <article class="stat-card stat-orange">
-            <div class="stat-icon">▤</div>
+            <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h5m-5 4 2 2 4-4"/></svg></div>
             <div class="stat-content"><span>Menunggu approval</span><strong>{{ number_format($siswaPending, 0, ',', '.') }}</strong><small>Pendaftaran siswa baru</small></div>
-            <span class="stat-watermark">04</span>
         </article>
     </section>
 
@@ -217,13 +213,12 @@
 .late-card-footer a,.panel-link{font-size:9px;font-weight:700;color:#315fc6}
 .dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:13px}
 .stat-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;min-height:96px;padding:15px 16px;border:1px solid var(--line);border-radius:13px;background:#fff}
-.stat-icon{width:43px;height:43px;flex:0 0 43px;border-radius:11px;display:grid;place-items:center;font-size:22px;font-weight:700}
+.stat-icon{width:43px;height:43px;flex:0 0 43px;border-radius:11px;display:grid;place-items:center;font-size:22px;font-weight:700}.stat-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .stat-blue .stat-icon,.quick-blue{background:#eaf1ff;color:#2f61ca}.stat-green .stat-icon,.quick-green{background:#eaf7ef;color:#25844a}.stat-purple .stat-icon,.quick-purple{background:#f1edff;color:#704bd0}.stat-orange .stat-icon,.quick-orange{background:#fff2e6;color:#dd7a22}
 .stat-content{display:flex;flex-direction:column;min-width:0;gap:3px;z-index:1}
 .stat-content>span{font-size:10px;color:#718098;font-weight:600}
 .stat-content strong{font-size:25px;line-height:1.1;color:#1b2e58;letter-spacing:-.7px}
 .stat-content small{font-size:8px;color:#9aa5b6}
-.stat-watermark{position:absolute;right:10px;bottom:-8px;font-size:42px;font-weight:800;color:#f5f7fb}
 .dashboard-insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}
 .dashboard-panel{min-width:0;border:1px solid var(--line);border-radius:13px;background:#fff;padding:17px 19px;box-shadow:0 3px 12px rgba(25,48,88,.025)}
 .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
