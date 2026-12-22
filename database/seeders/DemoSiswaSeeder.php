@@ -1,66 +1,101 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\\Seeders;
 
-use App\Models\Jurusan;
-use App\Models\Kelas;
-use App\Models\Sekolah;
-use App\Models\Siswa;
-use App\Models\User;
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
+use App\\Models\\Absensi;
+use App\\Models\\Jurnal;
+use App\\Models\\Siswa;
+use Carbon\\Carbon;
+use Illuminate\\Database\\Seeder;
 
 class DemoSiswaSeeder extends Seeder
 {
     /**
-     * Membuat akun siswa dummy agar fitur presensi dan jurnal bisa diuji.
-     * Tidak menghapus atau menimpa akun siswa yang sudah ada.
+     * Mengisi data demo presensi dan jurnal untuk SISWA YANG SUDAH ADA.
+     * Tidak membuat user/siswa baru dan tidak menghapus data lama.
+     * Data dibuat untuk 5 hari kerja sebelumnya, sehingga siswa tetap
+     * bisa mengisi presensi dan jurnal untuk hari ini.
      */
     public function run(): void
     {
-        $sekolah = Sekolah::firstOrCreate(
-            ['nama_sekolah' => 'SMK Muhammadiyah 6 Rogojampi'],
-            ['alamat' => 'Rogojampi, Banyuwangi, Jawa Timur']
-        );
-        $jurusan = Jurusan::firstOrCreate(['nama_jurusan' => 'Rekayasa Perangkat Lunak']);
-        $kelas = Kelas::firstOrCreate(['nama_kelas' => '12']);
+        $siswaList = Siswa::all();
 
-        $siswaDummy = [
-            ['nama' => 'Alya Putri', 'email' => 'alya.demo@sistem-pkl.test', 'nisn' => '9000000001', 'jk' => 'Perempuan'],
-            ['nama' => 'Rizky Pratama', 'email' => 'rizky.demo@sistem-pkl.test', 'nisn' => '9000000002', 'jk' => 'Laki-laki'],
-            ['nama' => 'Nadia Safitri', 'email' => 'nadia.demo@sistem-pkl.test', 'nisn' => '9000000003', 'jk' => 'Perempuan'],
-            ['nama' => 'Fajar Ramadhan', 'email' => 'fajar.demo@sistem-pkl.test', 'nisn' => '9000000004', 'jk' => 'Laki-laki'],
-            ['nama' => 'Dinda Maharani', 'email' => 'dinda.demo@sistem-pkl.test', 'nisn' => '9000000005', 'jk' => 'Perempuan'],
+        if ($siswaList->isEmpty()) {
+            $this->command?->warn('Belum ada data siswa di tabel siswas. Seeder demo dilewati.');
+            return;
+        }
+
+        $contohKegiatan = [
+            [
+                'judul' => 'Pengenalan dan Persiapan Kegiatan PKL',
+                'kegiatan' => 'Mengikuti pengarahan pembimbing, memahami alur kerja, serta menyiapkan kebutuhan kegiatan praktik kerja.',
+                'keterangan' => 'Kegiatan berjalan dengan baik dan mendapat arahan dari pembimbing.',
+            ],
+            [
+                'judul' => 'Mempelajari Sistem dan Database',
+                'kegiatan' => 'Mempelajari struktur database, relasi tabel, serta alur pengelolaan data pada sistem yang digunakan.',
+                'keterangan' => 'Memahami struktur dasar dan mencatat bagian yang perlu dipelajari lebih lanjut.',
+            ],
+            [
+                'judul' => 'Pengembangan Fitur Aplikasi',
+                'kegiatan' => 'Membantu pengembangan fitur aplikasi, melakukan penyesuaian tampilan, dan mempelajari proses backend.',
+                'keterangan' => 'Fitur dikerjakan sesuai arahan pembimbing.',
+            ],
+            [
+                'judul' => 'Pengujian dan Perbaikan',
+                'kegiatan' => 'Melakukan pengujian fitur, memeriksa hasil input data, dan memperbaiki bagian yang belum berjalan sesuai kebutuhan.',
+                'keterangan' => 'Hasil pengujian dicatat untuk bahan evaluasi.',
+            ],
+            [
+                'judul' => 'Dokumentasi Kegiatan PKL',
+                'kegiatan' => 'Merapikan hasil pekerjaan, memperbarui dokumentasi, dan menyampaikan progres kegiatan kepada pembimbing.',
+                'keterangan' => 'Progres kegiatan telah diperiksa bersama pembimbing.',
+            ],
         ];
 
-        foreach ($siswaDummy as $data) {
-            $user = User::firstOrCreate(
-                ['email' => $data['email']],
-                [
-                    'nama_akun' => $data['nama'],
-                    'password' => Hash::make('DemoPKL123!'),
-                    'role' => 'siswa',
-                    'status' => 'approved',
-                ]
-            );
+        foreach ($siswaList as $siswa) {
+            $tanggal = Carbon::today()->subDay();
+            $hariKerjaTerisi = 0;
+            $indexKegiatan = 0;
 
-            Siswa::firstOrCreate(
-                ['user_id' => $user->id],
-                [
-                    'sekolah_id' => $sekolah->id,
-                    'jurusan_id' => $jurusan->id,
-                    'kelas_id' => $kelas->id,
-                    'nama_lengkap' => $data['nama'],
-                    'tempat_lahir' => 'Banyuwangi',
-                    'nisn' => $data['nisn'],
-                    'tanggal_lahir' => '2008-01-01',
-                    'jenis_kelamin' => $data['jk'],
-                    'no_telepon' => '08000000000',
-                    'guru_id' => null,
-                    'tanggal_mulai_pkl' => today()->toDateString(),
-                    'tanggal_selesai_pkl' => today()->addMonths(3)->toDateString(),
-                ]
-            );
+            while ($hariKerjaTerisi < 5) {
+                if ($tanggal->isWeekday()) {
+                    Absensi::firstOrCreate(
+                        [
+                            'siswa_id' => $siswa->id,
+                            'tanggal' => $tanggal->toDateString(),
+                        ],
+                        [
+                            'status' => 'Hadir',
+                            'keterangan' => 'Data dummy presensi untuk pengujian sistem.',
+                            'latitude' => null,
+                            'longitude' => null,
+                        ]
+                    );
+
+                    $kegiatan = $contohKegiatan[$indexKegiatan % count($contohKegiatan)];
+
+                    Jurnal::firstOrCreate(
+                        [
+                            'siswa_id' => $siswa->id,
+                            'tanggal' => $tanggal->toDateString(),
+                            'judul' => $kegiatan['judul'],
+                        ],
+                        [
+                            'kegiatan' => $kegiatan['kegiatan'],
+                            'keterangan' => $kegiatan['keterangan'],
+                            'image' => null,
+                        ]
+                    );
+
+                    $hariKerjaTerisi++;
+                    $indexKegiatan++;
+                }
+
+                $tanggal->subDay();
+            }
         }
+
+        $this->command?->info('Data dummy presensi dan jurnal berhasil ditambahkan untuk '.$siswaList->count().' siswa yang sudah terdaftar.');
     }
 }
