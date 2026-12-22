@@ -136,9 +136,7 @@
             <a class="admin-nav-link {{ request()->routeIs('admin.jurnal.*') ? 'active' : '' }}" href="{{ route('admin.jurnal.index') }}">
                 <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="18" rx="2"/><path d="M9 7h8M9 11h8M9 15h5M3 7h2M3 11h2M3 15h2"/></svg></span><span>Jurnal Harian</span>
             </a>
-            <a class="admin-nav-link {{ request()->routeIs('admin.absensi.index') && request()->has('riwayat') ? 'active' : '' }}" href="{{ route('admin.absensi.index') }}#riwayat-absensi">
-                <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg></span><span>Riwayat Absensi</span>
-            </a>
+        </a>
 
             <div class="nav-section-label">Data Pendukung</div>
             <a class="admin-nav-link {{ request()->routeIs('admin.siswa.approval.*') ? 'active' : '' }}" href="{{ route('admin.siswa.approval.index') }}">
